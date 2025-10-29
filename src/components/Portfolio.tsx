@@ -7,6 +7,27 @@ import project2_3 from "@/assets/project-2-3.jpg";
 import project3 from "@/assets/project-3.jpg";
 import project3_2 from "@/assets/project-3-2.jpg";
 import project3_3 from "@/assets/project-3-3.jpg";
+import project4 from "@/assets/project-4.jpg";
+import project4_2 from "@/assets/project-4-2.jpg";
+import project4_3 from "@/assets/project-4-3.jpg";
+import project5 from "@/assets/project-5.jpg";
+import project5_2 from "@/assets/project-5-2.jpg";
+import project5_3 from "@/assets/project-5-3.jpg";
+import project6 from "@/assets/project-6.jpg";
+import project6_2 from "@/assets/project-6-2.jpg";
+import project6_3 from "@/assets/project-6-3.jpg";
+import project7 from "@/assets/project-7.jpg";
+import project7_2 from "@/assets/project-7-2.jpg";
+import project7_3 from "@/assets/project-7-3.jpg";
+import project8 from "@/assets/project-8.jpg";
+import project8_2 from "@/assets/project-8-2.jpg";
+import project8_3 from "@/assets/project-8-3.jpg";
+import project9 from "@/assets/project-9.jpg";
+import project9_2 from "@/assets/project-9-2.jpg";
+import project9_3 from "@/assets/project-9-3.jpg";
+import project10 from "@/assets/project-10.jpg";
+import project10_2 from "@/assets/project-10-2.jpg";
+import project10_3 from "@/assets/project-10-3.jpg";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 
 const projects = [
@@ -30,6 +51,55 @@ const projects = [
     location: "Malibu, CA",
     images: [project3, project3_2, project3_3],
     description: "Minimalist beach house with panoramic ocean views and a perfect balance of wood and glass elements.",
+  },
+  {
+    id: 4,
+    title: "Manhattan Skyline",
+    location: "New York, NY",
+    images: [project4, project4_2, project4_3],
+    description: "Luxury penthouse with breathtaking city views, featuring floor-to-ceiling glass and sophisticated urban design.",
+  },
+  {
+    id: 5,
+    title: "Desert Modernism",
+    location: "Scottsdale, AZ",
+    images: [project5, project5_2, project5_3],
+    description: "Contemporary desert residence blending seamlessly with the natural landscape through earth tones and organic design.",
+  },
+  {
+    id: 6,
+    title: "Lakeside Serenity",
+    location: "Seattle, WA",
+    images: [project6, project6_2, project6_3],
+    description: "Pacific Northwest estate with stunning lake views, natural wood finishes, and modern architectural excellence.",
+  },
+  {
+    id: 7,
+    title: "Urban Sanctuary",
+    location: "Chicago, IL",
+    images: [project7, project7_2, project7_3],
+    description: "Modern townhouse featuring mixed materials, double-height spaces, and a private rooftop oasis in the heart of the city.",
+  },
+  {
+    id: 8,
+    title: "Mediterranean Dream",
+    location: "Miami, FL",
+    images: [project8, project8_2, project8_3],
+    description: "Elegant coastal villa with Mediterranean influences, featuring arched windows, courtyard fountain, and ocean views.",
+  },
+  {
+    id: 9,
+    title: "Hill Country Ranch",
+    location: "Austin, TX",
+    images: [project9, project9_2, project9_3],
+    description: "Contemporary farmhouse combining rustic charm with modern amenities, set against the backdrop of rolling hills.",
+  },
+  {
+    id: 10,
+    title: "Art House",
+    location: "Los Angeles, CA",
+    images: [project10, project10_2, project10_3],
+    description: "Minimalist concrete and glass masterpiece with museum-quality spaces and dramatic rooftop infinity pool.",
   },
 ];
 
