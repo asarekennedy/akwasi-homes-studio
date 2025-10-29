@@ -118,42 +118,51 @@ const Portfolio = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((project) => (
-            <div
-              key={project.id}
-              className="group"
-            >
-              <Carousel className="mb-4" opts={{ loop: true }}>
-                <CarouselContent>
-                  {project.images.map((image, index) => (
-                    <CarouselItem key={index}>
-                      <div className="relative overflow-hidden rounded-lg aspect-square">
-                        <img
-                          src={image}
-                          alt={`${project.title} - Image ${index + 1}`}
-                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                      </div>
-                    </CarouselItem>
-                  ))}
-                </CarouselContent>
-                <CarouselPrevious className="left-4" />
-                <CarouselNext className="right-4" />
-              </Carousel>
-              <h3 className="font-playfair text-2xl font-semibold text-foreground mb-2">
-                {project.title}
-              </h3>
-              <p className="font-inter text-sm text-accent mb-2">
-                {project.location}
-              </p>
-              <p className="font-inter text-sm text-muted-foreground">
-                {project.description}
-              </p>
-            </div>
-          ))}
-        </div>
+        <Carousel
+          opts={{
+            align: "start",
+            loop: true,
+          }}
+          className="w-full"
+        >
+          <CarouselContent className="-ml-2 md:-ml-4">
+            {projects.map((project) => (
+              <CarouselItem key={project.id} className="pl-2 md:pl-4 md:basis-1/2 lg:basis-1/3">
+                <div className="group">
+                  <Carousel className="mb-4" opts={{ loop: true }}>
+                    <CarouselContent>
+                      {project.images.map((image, index) => (
+                        <CarouselItem key={index}>
+                          <div className="relative overflow-hidden rounded-lg aspect-square">
+                            <img
+                              src={image}
+                              alt={`${project.title} - Image ${index + 1}`}
+                              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                          </div>
+                        </CarouselItem>
+                      ))}
+                    </CarouselContent>
+                    <CarouselPrevious className="left-4" />
+                    <CarouselNext className="right-4" />
+                  </Carousel>
+                  <h3 className="font-playfair text-2xl font-semibold text-foreground mb-2">
+                    {project.title}
+                  </h3>
+                  <p className="font-inter text-sm text-accent mb-2">
+                    {project.location}
+                  </p>
+                  <p className="font-inter text-sm text-muted-foreground">
+                    {project.description}
+                  </p>
+                </div>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselPrevious className="-left-12 hidden md:flex" />
+          <CarouselNext className="-right-12 hidden md:flex" />
+        </Carousel>
       </div>
     </section>
   );
