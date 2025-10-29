@@ -1,27 +1,34 @@
 import project1 from "@/assets/project-1.jpg";
+import project1_2 from "@/assets/project-1-2.jpg";
+import project1_3 from "@/assets/project-1-3.jpg";
 import project2 from "@/assets/project-2.jpg";
+import project2_2 from "@/assets/project-2-2.jpg";
+import project2_3 from "@/assets/project-2-3.jpg";
 import project3 from "@/assets/project-3.jpg";
+import project3_2 from "@/assets/project-3-2.jpg";
+import project3_3 from "@/assets/project-3-3.jpg";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 
 const projects = [
   {
     id: 1,
     title: "Modern Oasis",
     location: "Beverly Hills, CA",
-    image: project1,
+    images: [project1, project1_2, project1_3],
     description: "A stunning contemporary villa featuring open-plan living and seamless indoor-outdoor integration.",
   },
   {
     id: 2,
     title: "Twilight Residence",
     location: "Aspen, CO",
-    image: project2,
+    images: [project2, project2_2, project2_3],
     description: "Sophisticated mountain retreat combining natural materials with modern luxury and warm ambient lighting.",
   },
   {
     id: 3,
     title: "Coastal Haven",
     location: "Malibu, CA",
-    image: project3,
+    images: [project3, project3_2, project3_3],
     description: "Minimalist beach house with panoramic ocean views and a perfect balance of wood and glass elements.",
   },
 ];
@@ -45,16 +52,26 @@ const Portfolio = () => {
           {projects.map((project) => (
             <div
               key={project.id}
-              className="group cursor-pointer"
+              className="group"
             >
-              <div className="relative overflow-hidden rounded-lg mb-4 aspect-square">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              </div>
+              <Carousel className="mb-4" opts={{ loop: true }}>
+                <CarouselContent>
+                  {project.images.map((image, index) => (
+                    <CarouselItem key={index}>
+                      <div className="relative overflow-hidden rounded-lg aspect-square">
+                        <img
+                          src={image}
+                          alt={`${project.title} - Image ${index + 1}`}
+                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                      </div>
+                    </CarouselItem>
+                  ))}
+                </CarouselContent>
+                <CarouselPrevious className="left-4" />
+                <CarouselNext className="right-4" />
+              </Carousel>
               <h3 className="font-playfair text-2xl font-semibold text-foreground mb-2">
                 {project.title}
               </h3>
